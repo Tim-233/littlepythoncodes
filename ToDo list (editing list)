@@ -1,0 +1,40 @@
+todo = []
+while True:
+    print("functions:\n1: add task\n2: delete task\n3: view tasks\
+    \n4: change a task\n5: exit")
+    num = input("pick a function\n")
+    if num == "1":
+        new_task = input("enter any new task\n").lower()
+        todo.append(new_task)
+        print(f"{new_task} added!")
+    elif num == "2":
+        if todo:
+            delete_task = input("which task have you completed\n").lower()
+            if delete_task in todo:
+                todo.remove(delete_task)
+                print(f"{delete_task} removed")
+            else:
+                print("you don't have this task")
+        else:
+            print("you dont't have tasks")
+    elif num == "3":
+        if todo:
+            print(todo)
+        else:
+            print("you don't have tasks")
+    elif num == "4":
+        if todo:
+            change_task = int(input("enter the task index you want to change\n"))
+            if change_task < len(todo):
+                replace_task = input("enter the new task\n").lower()
+                print(f"{todo[change_task]} has been replaced with {replace_task}")
+                todo[change_task] = replace_task
+            else:
+                print(f"you don't have a task with the index {change_task}")
+        else:
+            print("You don't have any tasks")
+    elif num == "5":
+        break
+    else:
+        print("error")
+print("You're free for today!")
